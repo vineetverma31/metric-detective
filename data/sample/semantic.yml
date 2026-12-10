@@ -1,0 +1,24 @@
+table: orders
+time: order_purchase_timestamp
+key: order_id
+measures:
+  orders:
+    agg: count_distinct
+    column: order_id
+    label: Orders
+  revenue:
+    agg: sum
+    column: payment_value
+    unit: BRL
+    label: Revenue
+ratios:
+  aov:
+    num: revenue
+    den: orders
+    unit: BRL
+    label: Average order value
+dimensions:
+  state: customer_state
+  payment_type: payment_type
+  category: category
+excluded_pii: []

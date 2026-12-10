@@ -1,0 +1,196 @@
+{
+ "monitored": [
+  {
+   "state": "SP"
+  },
+  {
+   "state": "RJ"
+  },
+  {
+   "state": "MG"
+  },
+  {
+   "payment_type": "credit_card"
+  },
+  {
+   "payment_type": "boleto"
+  }
+ ],
+ "scores": {
+  "__rows": {
+   "seasonal_naive": {
+    "mae_select": 36.232,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 30.554,
+    "mase_eval": 1.014
+   },
+   "theta": {
+    "mae_select": 29.146,
+    "mase_eval": 0.907
+   },
+   "mstl": {
+    "mae_select": 30.445,
+    "mase_eval": 1.024
+   }
+  },
+  "aov": {
+   "seasonal_naive": {
+    "mae_select": 14.198,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 9.497,
+    "mase_eval": 0.741
+   },
+   "theta": {
+    "mae_select": 9.544,
+    "mase_eval": 0.742
+   },
+   "mstl": {
+    "mae_select": 10.094,
+    "mase_eval": 0.773
+   }
+  },
+  "orders": {
+   "seasonal_naive": {
+    "mae_select": 36.232,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 30.554,
+    "mase_eval": 1.014
+   },
+   "theta": {
+    "mae_select": 29.146,
+    "mase_eval": 0.907
+   },
+   "mstl": {
+    "mae_select": 30.445,
+    "mase_eval": 1.024
+   }
+  },
+  "orders_share|payment_type=boleto": {
+   "seasonal_naive": {
+    "mae_select": 3.973,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.734,
+    "mase_eval": 0.765
+   },
+   "theta": {
+    "mae_select": 3.66,
+    "mase_eval": 0.905
+   },
+   "mstl": {
+    "mae_select": 2.957,
+    "mase_eval": 0.807
+   }
+  },
+  "orders_share|payment_type=credit_card": {
+   "seasonal_naive": {
+    "mae_select": 3.943,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.878,
+    "mase_eval": 0.771
+   },
+   "theta": {
+    "mae_select": 3.701,
+    "mase_eval": 0.804
+   },
+   "mstl": {
+    "mae_select": 3.236,
+    "mase_eval": 0.826
+   }
+  },
+  "orders_share|state=MG": {
+   "seasonal_naive": {
+    "mae_select": 3.361,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.224,
+    "mase_eval": 0.703
+   },
+   "theta": {
+    "mae_select": 2.261,
+    "mase_eval": 0.733
+   },
+   "mstl": {
+    "mae_select": 2.308,
+    "mase_eval": 0.719
+   }
+  },
+  "orders_share|state=RJ": {
+   "seasonal_naive": {
+    "mae_select": 2.876,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.284,
+    "mase_eval": 0.757
+   },
+   "theta": {
+    "mae_select": 2.177,
+    "mase_eval": 0.779
+   },
+   "mstl": {
+    "mae_select": 2.287,
+    "mase_eval": 0.793
+   }
+  },
+  "orders_share|state=SP": {
+   "seasonal_naive": {
+    "mae_select": 4.683,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 3.062,
+    "mase_eval": 0.801
+   },
+   "theta": {
+    "mae_select": 3.188,
+    "mase_eval": 0.784
+   },
+   "mstl": {
+    "mae_select": 3.202,
+    "mase_eval": 0.81
+   }
+  },
+  "revenue": {
+   "seasonal_naive": {
+    "mae_select": 6694.927,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 5560.481,
+    "mase_eval": 0.999
+   },
+   "theta": {
+    "mae_select": 5479.267,
+    "mase_eval": 0.934
+   },
+   "mstl": {
+    "mae_select": 5904.105,
+    "mase_eval": 0.968
+   }
+  }
+ },
+ "chosen": {
+  "__rows": "theta",
+  "aov": "ets",
+  "orders": "theta",
+  "orders_share|payment_type=boleto": "ets",
+  "orders_share|payment_type=credit_card": "ets",
+  "orders_share|state=MG": "ets",
+  "orders_share|state=RJ": "theta",
+  "orders_share|state=SP": "ets",
+  "revenue": "theta"
+ },
+ "eval_start": "2018-02-22",
+ "eval_end": "2018-08-22"
+}

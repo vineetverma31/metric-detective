@@ -1,0 +1,218 @@
+{
+ "monitored": [
+  {
+   "state": "SP"
+  },
+  {
+   "state": "RJ"
+  },
+  {
+   "state": "MG"
+  },
+  {
+   "payment_type": "credit_card"
+  },
+  {
+   "payment_type": "boleto"
+  },
+  {
+   "category": "bed_bath_table"
+  }
+ ],
+ "scores": {
+  "__rows": {
+   "seasonal_naive": {
+    "mae_select": 26.179,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 18.843,
+    "mase_eval": 0.747
+   },
+   "theta": {
+    "mae_select": 16.929,
+    "mase_eval": 0.724
+   },
+   "mstl": {
+    "mae_select": 21.264,
+    "mase_eval": 0.774
+   }
+  },
+  "aov": {
+   "seasonal_naive": {
+    "mae_select": 5.672,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 4.538,
+    "mase_eval": 0.752
+   },
+   "theta": {
+    "mae_select": 4.905,
+    "mase_eval": 0.748
+   },
+   "mstl": {
+    "mae_select": 5.081,
+    "mase_eval": 0.789
+   }
+  },
+  "orders": {
+   "seasonal_naive": {
+    "mae_select": 26.179,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 18.843,
+    "mase_eval": 0.747
+   },
+   "theta": {
+    "mae_select": 16.929,
+    "mase_eval": 0.724
+   },
+   "mstl": {
+    "mae_select": 21.264,
+    "mase_eval": 0.774
+   }
+  },
+  "orders_share|category=bed_bath_table": {
+   "seasonal_naive": {
+    "mae_select": 2.115,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 1.487,
+    "mase_eval": 0.722
+   },
+   "theta": {
+    "mae_select": 1.586,
+    "mase_eval": 0.718
+   },
+   "mstl": {
+    "mae_select": 1.712,
+    "mase_eval": 0.778
+   }
+  },
+  "orders_share|payment_type=boleto": {
+   "seasonal_naive": {
+    "mae_select": 2.556,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.062,
+    "mase_eval": 0.731
+   },
+   "theta": {
+    "mae_select": 2.063,
+    "mase_eval": 0.745
+   },
+   "mstl": {
+    "mae_select": 2.333,
+    "mase_eval": 0.773
+   }
+  },
+  "orders_share|payment_type=credit_card": {
+   "seasonal_naive": {
+    "mae_select": 2.79,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.131,
+    "mase_eval": 0.742
+   },
+   "theta": {
+    "mae_select": 2.167,
+    "mase_eval": 0.756
+   },
+   "mstl": {
+    "mae_select": 2.426,
+    "mase_eval": 0.768
+   }
+  },
+  "orders_share|state=MG": {
+   "seasonal_naive": {
+    "mae_select": 2.164,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 1.652,
+    "mase_eval": 0.742
+   },
+   "theta": {
+    "mae_select": 1.65,
+    "mase_eval": 0.77
+   },
+   "mstl": {
+    "mae_select": 1.59,
+    "mase_eval": 0.767
+   }
+  },
+  "orders_share|state=RJ": {
+   "seasonal_naive": {
+    "mae_select": 2.156,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 1.737,
+    "mase_eval": 0.682
+   },
+   "theta": {
+    "mae_select": 1.81,
+    "mase_eval": 0.704
+   },
+   "mstl": {
+    "mae_select": 1.906,
+    "mase_eval": 0.713
+   }
+  },
+  "orders_share|state=SP": {
+   "seasonal_naive": {
+    "mae_select": 3.815,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2.562,
+    "mase_eval": 0.717
+   },
+   "theta": {
+    "mae_select": 2.683,
+    "mase_eval": 0.734
+   },
+   "mstl": {
+    "mae_select": 2.876,
+    "mase_eval": 0.751
+   }
+  },
+  "revenue": {
+   "seasonal_naive": {
+    "mae_select": 3630.828,
+    "mase_eval": 1.0
+   },
+   "ets": {
+    "mae_select": 2986.401,
+    "mase_eval": 0.74
+   },
+   "theta": {
+    "mae_select": 2844.766,
+    "mase_eval": 0.713
+   },
+   "mstl": {
+    "mae_select": 3285.639,
+    "mase_eval": 0.745
+   }
+  }
+ },
+ "chosen": {
+  "__rows": "theta",
+  "aov": "ets",
+  "orders": "theta",
+  "orders_share|category=bed_bath_table": "ets",
+  "orders_share|payment_type=boleto": "ets",
+  "orders_share|payment_type=credit_card": "ets",
+  "orders_share|state=MG": "mstl",
+  "orders_share|state=RJ": "ets",
+  "orders_share|state=SP": "ets",
+  "revenue": "theta"
+ },
+ "eval_start": "2018-03-03",
+ "eval_end": "2018-08-31"
+}

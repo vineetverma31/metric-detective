@@ -1,0 +1,5348 @@
+{
+ "results": [
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-03-17",
+   "end": "2018-03-17",
+   "segment": {},
+   "note": "last 43% of the day's rows missing",
+   "effect_on_total": -0.435,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [],
+   "explanation": "State RJ share of orders was 19.84 % share against an expected 12.65 % share (57% above) on 2018-03-17. This looks like a data problem, not a business change: the completeness check failed (last record at 15:32; expected after 20:37). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-09",
+   "end": "2018-07-09",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 154,421 BRL against an expected 123,189 BRL (25% above) on 2018-07-09 to 2018-07-11. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-05-13",
+   "end": "2018-05-19",
+   "segment": {
+    "state": null
+   },
+   "note": "34% of customer_state blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 30.07 % share against an expected 41.82 % share (28% below) on 2018-05-13 to 2018-05-20. This looks like a data problem, not a business change: the null burst check failed (customer_state: 38.2% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.62
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-05-29",
+   "end": "2018-06-04",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 2.16 % share against an expected 10.28 % share (79% below) on 2018-05-29 to 2018-06-06. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-07-07",
+   "end": "2018-07-12",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 22,048,870 BRL against an expected 301,543 BRL (7212% above) on 2018-07-07 to 2018-07-14. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 98.92; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.51
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-07-11",
+   "end": "2018-07-15",
+   "segment": {
+    "state": "MG"
+   },
+   "note": "state=MG down 34%",
+   "effect_on_total": -0.0349,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=MG",
+   "causes": [
+    {
+     "state": "MG"
+    }
+   ],
+   "explanation": "State MG share of orders was 7.71 % share against an expected 12.02 % share (36% below) on 2018-07-12 to 2018-07-16. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = MG, which explains 100% of the gap (101 against 157 expected). Next step: check what changed for state = MG around 2018-07-12.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 0.75
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-04-02",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -13% from 2018-04-02",
+   "effect_on_total": -0.1356,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "health_beauty"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "stationery"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 68.79 % share against an expected 74.16 % share (7% below) on 2018-04-10 to 2018-04-11. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (328 against 354 expected). Next step: check what changed for payment_type = credit_card around 2018-04-10.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.18
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-01",
+   "end": "2018-06-05",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "37% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.42
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-06-03",
+   "end": "2018-06-16",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1135,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "auto"
+    },
+    {
+     "state": "RJ",
+     "category": "consoles_games"
+    }
+   ],
+   "explanation": "State RJ share of orders was 18.18 % share against an expected 12.78 % share (42% above) on 2018-06-07. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (42.00 against 29.50 expected). Next step: check what changed for state = RJ around 2018-06-07.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.22
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-04-04",
+   "end": "2018-04-04",
+   "segment": {},
+   "note": "last 44% of the day's rows missing",
+   "effect_on_total": -0.4436,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 52.29 % share against an expected 41.74 % share (25% above) on 2018-04-04. This looks like a data problem, not a business change: the completeness check failed (last record at 16:12; expected after 20:46). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-05-24",
+   "end": "2018-05-24",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 137,952 BRL against an expected 110,132 BRL (25% above) on 2018-05-24 to 2018-05-26. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-03-10",
+   "end": "2018-03-14",
+   "segment": {
+    "state": null
+   },
+   "note": "34% of customer_state blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 31.08 % share against an expected 41.70 % share (25% below) on 2018-03-10 to 2018-03-16. This looks like a data problem, not a business change: the null burst check failed (customer_state: 36.4% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.47
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-07-04",
+   "end": "2018-07-07",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 2.34 % share against an expected 10.28 % share (77% below) on 2018-07-04 to 2018-07-08. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-05-10",
+   "end": "2018-05-13",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 15,145,827 BRL against an expected 228,212 BRL (6537% above) on 2018-05-10 to 2018-05-15. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 99.21; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-07-31",
+   "end": "2018-08-03",
+   "segment": {
+    "category": "health_beauty"
+   },
+   "note": "category=health_beauty down 34%",
+   "effect_on_total": -0.032,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "perfumery"
+    },
+    {
+     "state": "SP",
+     "category": "watches_gifts"
+    }
+   ],
+   "explanation": "State SP share of orders was 45.91 % share against an expected 41.91 % share (10% above) on 2018-08-04. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (101 against 92.20 expected). Next step: check what changed for state = SP around 2018-08-04.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.51
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-03-24",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -10% from 2018-03-24",
+   "effect_on_total": -0.0915,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "Orders was 1,095 against an expected 1,276 (14% below) on 2018-03-28 to 2018-04-01. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 91% of the gap (792 against 956 expected). Next step: check what changed for payment_type = credit_card around 2018-03-28.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.24
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-22",
+   "end": "2018-06-28",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "55% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [
+    {
+     "state": "MG"
+    },
+    {
+     "state": "PR"
+    },
+    {
+     "state": "SP"
+    }
+   ],
+   "explanation": "Revenue was 32,367 BRL against an expected 41,071 BRL (21% below) on 2018-06-27. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = MG, which explains 26% of the gap (2,650 against 4,884 expected). Next step: check what changed for state = MG around 2018-06-27.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.86
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-06-15",
+   "end": "2018-06-28",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1129,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "PE"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "GO"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 24.76 % share against an expected 18.97 % share (31% above) on 2018-06-24. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (52.00 against 39.80 expected). Next step: check what changed for payment_type = boleto around 2018-06-24.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.31
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-07-19",
+   "end": "2018-07-19",
+   "segment": {},
+   "note": "last 30% of the day's rows missing",
+   "effect_on_total": -0.3045,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 676 against an expected 805 (16% below) on 2018-07-19 to 2018-07-21. This looks like a data problem, not a business change: the completeness check failed (last record at 17:20; expected after 20:53). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-05",
+   "end": "2018-04-05",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 142,635 BRL against an expected 103,954 BRL (37% above) on 2018-04-05 to 2018-04-07. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-07-13",
+   "end": "2018-07-18",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "33% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 55.59 % share against an expected 74.12 % share (25% below) on 2018-07-13 to 2018-07-20. This looks like a data problem, not a business change: the null burst check failed (payment_type: 34.3% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.62
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-04-18",
+   "end": "2018-04-23",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 18.43 % share against an expected 74.15 % share (75% below) on 2018-04-18 to 2018-04-25. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.63
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-05-18",
+   "end": "2018-05-22",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 19,184,889 BRL against an expected 265,183 BRL (7135% above) on 2018-05-18 to 2018-05-24. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 99.31; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.49
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-06-05",
+   "end": "2018-06-07",
+   "segment": {
+    "state": "MG"
+   },
+   "note": "state=MG down 23%",
+   "effect_on_total": -0.027,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "auto"
+    },
+    {
+     "state": "RJ",
+     "category": "consoles_games"
+    }
+   ],
+   "explanation": "State RJ share of orders was 17.65 % share against an expected 12.78 % share (38% above) on 2018-06-07. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (42.00 against 30.40 expected). Next step: check what changed for state = RJ around 2018-06-07.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.65
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-19",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -12% from 2018-06-19",
+   "effect_on_total": -0.1181,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PE"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "DF"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.71 % share against an expected 10.27 % share (43% above) on 2018-06-26. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (40.00 against 27.90 expected). Next step: check what changed for category = bed_bath_table around 2018-06-26.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.21
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-06",
+   "end": "2018-06-11",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "47% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 30,774 BRL against an expected 39,335 BRL (22% below) on 2018-06-08. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.58
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-06-03",
+   "end": "2018-06-16",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1135,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "MT"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "MA"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 18.00 % share against an expected 18.97 % share (5% below) on 2018-06-13 to 2018-06-16. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (164 against 170 expected). Next step: check what changed for payment_type = boleto around 2018-06-13.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.57
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-04-18",
+   "end": "2018-04-18",
+   "segment": {},
+   "note": "last 39% of the day's rows missing",
+   "effect_on_total": -0.3893,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 6.88 % share against an expected 10.26 % share (33% below) on 2018-04-18. This looks like a data problem, not a business change: the completeness check failed (last record at 16:10; expected after 20:59). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-05-14",
+   "end": "2018-05-14",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 162,624 BRL against an expected 123,797 BRL (31% above) on 2018-05-14 to 2018-05-16. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-06-20",
+   "end": "2018-06-22",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "36% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 58.81 % share against an expected 74.15 % share (21% below) on 2018-06-20 to 2018-06-24. This looks like a data problem, not a business change: the null burst check failed (payment_type: 34.6% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.38
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-06-21",
+   "end": "2018-06-25",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 20.64 % share against an expected 74.16 % share (72% below) on 2018-06-21 to 2018-06-27. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-05-11",
+   "end": "2018-05-17",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 22,147,949 BRL against an expected 302,847 BRL (7213% above) on 2018-05-12 to 2018-05-19. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 106.98; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.65
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-04-25",
+   "end": "2018-04-27",
+   "segment": {
+    "state": "SP"
+   },
+   "note": "state=SP down 21%",
+   "effect_on_total": -0.091,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [
+    {
+     "payment_type": "voucher"
+    },
+    {
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "Orders was 222 against an expected 268 (17% below) on 2018-04-27. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = voucher, which explains 13% of the gap (9.00 against 14.80 expected). Next step: check what changed for payment_type = voucher around 2018-04-27.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.56
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-30",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -9% from 2018-06-30",
+   "effect_on_total": -0.0858,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "housewares"
+    },
+    {
+     "state": "SP",
+     "category": "baby"
+    }
+   ],
+   "explanation": "State SP share of orders was 47.21 % share against an expected 41.85 % share (13% above) on 2018-07-14 to 2018-07-15. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (212 against 189 expected). Next step: check what changed for state = SP around 2018-07-14.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.24
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-08-05",
+   "end": "2018-08-07",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "51% of watches_gifts orders became electronics",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.34
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-05-16",
+   "end": "2018-05-29",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1121,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 1,828 against an expected 2,240 (18% below) on 2018-05-23 to 2018-05-30. Data checks passed (6 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.74
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-27",
+   "end": "2018-06-27",
+   "segment": {},
+   "note": "last 38% of the day's rows missing",
+   "effect_on_total": -0.3837,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "MS"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "BA"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 21.27 % share against an expected 18.97 % share (12% above) on 2018-06-29. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (57.00 against 50.80 expected). Next step: check what changed for payment_type = boleto around 2018-06-29.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-07",
+   "end": "2018-07-07",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 138,682 BRL against an expected 108,195 BRL (28% above) on 2018-07-07 to 2018-07-09. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-08-10",
+   "end": "2018-08-13",
+   "segment": {
+    "category": null
+   },
+   "note": "34% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 5.94 % share against an expected 10.29 % share (42% below) on 2018-08-12 to 2018-08-14. This looks like a data problem, not a business change: the null burst check failed (category: 37.3% null; expected rise of 5 points max (was 2.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-05-16",
+   "end": "2018-05-21",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 11.16 % share against an expected 41.82 % share (73% below) on 2018-05-16 to 2018-05-23. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-03-16",
+   "end": "2018-03-18",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 9,648,661 BRL against an expected 171,738 BRL (5518% above) on 2018-03-16 to 2018-03-20. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 101.40; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-05-16",
+   "end": "2018-05-22",
+   "segment": {
+    "category": "sports_leisure"
+   },
+   "note": "category=sports_leisure down 34%",
+   "effect_on_total": -0.0218,
+   "detected": false,
+   "by": [],
+   "seconds": 0.51
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-04-22",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +9% from 2018-04-22",
+   "effect_on_total": 0.0952,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 4,131 against an expected 3,720 (11% above) on 2018-04-22 to 2018-05-05. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.75
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-23",
+   "end": "2018-07-27",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "57% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.37
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-11",
+   "end": "2018-03-24",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1141,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "furniture_decor"
+    },
+    {
+     "state": "SP",
+     "category": "auto"
+    }
+   ],
+   "explanation": "State SP share of orders was 50.00 % share against an expected 41.72 % share (20% above) on 2018-03-21. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (123 against 103 expected). Next step: check what changed for state = SP around 2018-03-21.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.14
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-26",
+   "end": "2018-05-26",
+   "segment": {},
+   "note": "last 32% of the day's rows missing",
+   "effect_on_total": -0.3206,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 682 against an expected 788 (13% below) on 2018-05-26 to 2018-05-28. This looks like a data problem, not a business change: the completeness check failed (last record at 16:35; expected after 20:51). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-05-20",
+   "end": "2018-05-20",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 156,082 BRL against an expected 114,977 BRL (36% above) on 2018-05-20 to 2018-05-22. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-04-21",
+   "end": "2018-04-26",
+   "segment": {
+    "state": null
+   },
+   "note": "32% of customer_state blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 30.36 % share against an expected 41.79 % share (27% below) on 2018-04-21 to 2018-04-27. This looks like a data problem, not a business change: the null burst check failed (customer_state: 29.5% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-07-11",
+   "end": "2018-07-16",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 10.53 % share against an expected 41.85 % share (75% below) on 2018-07-11 to 2018-07-18. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-03-13",
+   "end": "2018-03-19",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 24,388,616 BRL against an expected 320,766 BRL (7503% above) on 2018-03-13 to 2018-03-21. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 98.99; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-04-19",
+   "end": "2018-04-25",
+   "segment": {
+    "state": "RS"
+   },
+   "note": "state=RS down 30%",
+   "effect_on_total": -0.0167,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "auto"
+    },
+    {
+     "state": "RJ",
+     "category": "watches_gifts"
+    }
+   ],
+   "explanation": "State RJ share of orders was 16.35 % share against an expected 12.93 % share (26% above) on 2018-04-21. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (43.00 against 34.00 expected). Next step: check what changed for state = RJ around 2018-04-21.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.74
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-05-08",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -12% from 2018-05-08",
+   "effect_on_total": -0.1253,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "RS"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "CE"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 12.55 % share against an expected 10.26 % share (22% above) on 2018-05-08 to 2018-05-11. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (133 against 108 expected). Next step: check what changed for category = bed_bath_table around 2018-05-08.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.42
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-03-17",
+   "end": "2018-03-23",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "58% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "aov",
+   "causes": [
+    {
+     "category": "fashion_bags_accessories"
+    },
+    {
+     "state": "PE"
+    },
+    {
+     "state": "SE"
+    }
+   ],
+   "explanation": "Aov was 131 BRL against an expected 137 BRL (5% below) on 2018-03-21 to 2018-03-22. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = fashion_bags_accessories, which explains 69% of the gap (1,599 against 986 expected). Next step: check what changed for category = fashion_bags_accessories around 2018-03-21.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.88
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-05-13",
+   "end": "2018-05-26",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.112,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 3,099 against an expected 3,613 (14% below) on 2018-05-15 to 2018-05-27. Data checks passed (7 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.95
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-15",
+   "end": "2018-05-15",
+   "segment": {},
+   "note": "last 30% of the day's rows missing",
+   "effect_on_total": -0.3038,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 70.14 % share against an expected 74.14 % share (5% below) on 2018-05-15 to 2018-05-17. This looks like a data problem, not a business change: the completeness check failed (last record at 17:25; expected after 20:53). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-25",
+   "end": "2018-04-25",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 136,994 BRL against an expected 111,417 BRL (23% above) on 2018-04-25 to 2018-04-27. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-06-09",
+   "end": "2018-06-13",
+   "segment": {
+    "category": null
+   },
+   "note": "25% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 7.96 % share against an expected 10.27 % share (22% below) on 2018-06-11. This looks like a data problem, not a business change: the null burst check failed (category: 26.0% null; expected rise of 5 points max (was 1.5%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-03-09",
+   "end": "2018-03-15",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 16.81 % share against an expected 74.11 % share (77% below) on 2018-03-09 to 2018-03-17. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.62
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-03-19",
+   "end": "2018-03-25",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 25,340,877 BRL against an expected 323,276 BRL (7739% above) on 2018-03-19 to 2018-03-27. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 100.25; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.58
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-03-27",
+   "end": "2018-03-30",
+   "segment": {
+    "category": "telephony"
+   },
+   "note": "category=telephony down 40%",
+   "effect_on_total": -0.0188,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "perfumery"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "electronics"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 79.30 % share against an expected 74.17 % share (7% above) on 2018-03-30. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (180 against 168 expected). Next step: check what changed for payment_type = credit_card around 2018-03-30.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.64
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-04-26",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +13% from 2018-04-26",
+   "effect_on_total": 0.1253,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 3,239 against an expected 2,763 (17% above) on 2018-05-01 to 2018-05-10. Data checks passed (7 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.7
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-03",
+   "end": "2018-06-05",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "51% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.32
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-17",
+   "end": "2018-03-30",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1131,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 1,059 against an expected 1,332 (20% below) on 2018-03-27 to 2018-03-31. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.44
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-03-20",
+   "end": "2018-03-20",
+   "segment": {},
+   "note": "last 34% of the day's rows missing",
+   "effect_on_total": -0.3466,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 181 against an expected 281 (36% below) on 2018-03-20. This looks like a data problem, not a business change: the completeness check failed (last record at 17:22; expected after 20:37). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-31",
+   "end": "2018-07-31",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 159,715 BRL against an expected 116,657 BRL (37% above) on 2018-07-31 to 2018-08-02. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-05-05",
+   "end": "2018-05-10",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "32% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 56.17 % share against an expected 74.14 % share (24% below) on 2018-05-05 to 2018-05-12. This looks like a data problem, not a business change: the null burst check failed (payment_type: 39.8% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-03-15",
+   "end": "2018-03-20",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 1.55 % share against an expected 10.26 % share (85% below) on 2018-03-15 to 2018-03-21. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-07-24",
+   "end": "2018-07-27",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 14,905,493 BRL against an expected 220,329 BRL (6665% above) on 2018-07-24 to 2018-07-29. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 109.58; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-05-01",
+   "end": "2018-05-04",
+   "segment": {
+    "category": "toys"
+   },
+   "note": "category=toys down 39%",
+   "effect_on_total": -0.0175,
+   "detected": false,
+   "by": [],
+   "seconds": 0.41
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-21",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +9% from 2018-06-21",
+   "effect_on_total": 0.0957,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "GO"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "PE"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 24.91 % share against an expected 18.97 % share (31% above) on 2018-06-24. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (67.00 against 51.00 expected). Next step: check what changed for payment_type = boleto around 2018-06-24.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.37
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-13",
+   "end": "2018-06-16",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "35% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.47
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-04-24",
+   "end": "2018-05-07",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1138,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PR"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "AL"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.36 % share against an expected 10.26 % share (40% above) on 2018-05-06. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (27.00 against 19.30 expected). Next step: check what changed for category = bed_bath_table around 2018-05-06.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.32
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-08",
+   "end": "2018-06-08",
+   "segment": {},
+   "note": "last 54% of the day's rows missing",
+   "effect_on_total": -0.5375,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 572 against an expected 755 (24% below) on 2018-06-08 to 2018-06-10. This looks like a data problem, not a business change: the completeness check failed (last record at 14:24; expected after 20:54). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-08-03",
+   "end": "2018-08-03",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 138,608 BRL against an expected 102,219 BRL (36% above) on 2018-08-03 to 2018-08-05. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-05-13",
+   "end": "2018-05-18",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "36% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 53.22 % share against an expected 74.14 % share (28% below) on 2018-05-13 to 2018-05-20. This looks like a data problem, not a business change: the null burst check failed (payment_type: 37.7% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.59
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-03-14",
+   "end": "2018-03-20",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 16.61 % share against an expected 74.14 % share (78% below) on 2018-03-14 to 2018-03-22. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.66
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-07-13",
+   "end": "2018-07-18",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 22,751,821 BRL against an expected 304,353 BRL (7375% above) on 2018-07-13 to 2018-07-20. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 96.00; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.56
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-03-03",
+   "end": "2018-03-08",
+   "segment": {
+    "payment_type": "voucher"
+   },
+   "note": "payment_type=voucher down 28%",
+   "effect_on_total": -0.015,
+   "detected": false,
+   "by": [],
+   "seconds": 0.5
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-11",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -8% from 2018-06-11",
+   "effect_on_total": -0.083,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "bed_bath_table"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "furniture_decor"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 80.93 % share against an expected 74.15 % share (9% above) on 2018-06-22. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (208 against 191 expected). Next step: check what changed for payment_type = credit_card around 2018-06-22.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.21
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-08-14",
+   "end": "2018-08-16",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "41% of watches_gifts orders became electronics",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.33
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-04-23",
+   "end": "2018-05-06",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1122,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "AL"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PR"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.59 % share against an expected 10.26 % share (42% above) on 2018-05-06. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (27.00 against 19.00 expected). Next step: check what changed for category = bed_bath_table around 2018-05-06.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.44
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-07",
+   "end": "2018-05-07",
+   "segment": {},
+   "note": "last 32% of the day's rows missing",
+   "effect_on_total": -0.3243,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 200 against an expected 294 (32% below) on 2018-05-07. This looks like a data problem, not a business change: the completeness check failed (last record at 17:02; expected after 20:53). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-01",
+   "end": "2018-04-01",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 140,325 BRL against an expected 108,390 BRL (29% above) on 2018-04-01 to 2018-04-03. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-06-16",
+   "end": "2018-06-20",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "20% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 61.83 % share against an expected 74.15 % share (17% below) on 2018-06-16 to 2018-06-21. This looks like a data problem, not a business change: the null burst check failed (payment_type: 17.6% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-04-27",
+   "end": "2018-05-02",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 10.30 % share against an expected 41.79 % share (75% below) on 2018-04-27 to 2018-05-04. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.68
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-06-20",
+   "end": "2018-06-23",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 15,114,002 BRL against an expected 226,661 BRL (6568% above) on 2018-06-20 to 2018-06-25. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 99.04; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.48
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-05-26",
+   "end": "2018-05-30",
+   "segment": {
+    "payment_type": "voucher"
+   },
+   "note": "payment_type=voucher down 37%",
+   "effect_on_total": -0.0203,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "RN"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "fashion_bags_accessories"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 75.09 % share against an expected 74.14 % share (1% above) on 2018-05-30. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (211 against 208 expected). Next step: check what changed for payment_type = credit_card around 2018-05-30.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.64
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-04",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -14% from 2018-07-04",
+   "effect_on_total": -0.1365,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "GO"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "SP"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 67.63 % share against an expected 74.12 % share (9% below) on 2018-07-19. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (163 against 179 expected). Next step: check what changed for payment_type = credit_card around 2018-07-19.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.22
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-08-13",
+   "end": "2018-08-19",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "55% of watches_gifts orders became electronics",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [
+    {
+     "category": "other"
+    },
+    {
+     "category": "garden_tools"
+    },
+    {
+     "state": "MG"
+    }
+   ],
+   "explanation": "Revenue was 28,155 BRL against an expected 30,294 BRL (7% below) on 2018-08-18. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = other, which explains 41% of the gap (877 against 1,748 expected). Next step: check what changed for category = other around 2018-08-18.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.72
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-25",
+   "end": "2018-04-07",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1123,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "BA"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "GO"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 14.35 % share against an expected 18.99 % share (24% below) on 2018-04-04. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (33.00 against 43.70 expected). Next step: check what changed for payment_type = boleto around 2018-04-04.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.47
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-29",
+   "end": "2018-05-29",
+   "segment": {},
+   "note": "last 32% of the day's rows missing",
+   "effect_on_total": -0.3255,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 760 against an expected 885 (14% below) on 2018-05-29 to 2018-05-31. This looks like a data problem, not a business change: the completeness check failed (last record at 16:59; expected after 20:55). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-03",
+   "end": "2018-07-03",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 152,933 BRL against an expected 120,357 BRL (27% above) on 2018-07-03 to 2018-07-05. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-04-12",
+   "end": "2018-04-16",
+   "segment": {
+    "category": null
+   },
+   "note": "21% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 7.94 % share against an expected 10.26 % share (23% below) on 2018-04-13 to 2018-04-15. This looks like a data problem, not a business change: the null burst check failed (category: 25.6% null; expected rise of 5 points max (was 0.7%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.61
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-07-03",
+   "end": "2018-07-09",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 9.36 % share against an expected 41.83 % share (78% below) on 2018-07-03 to 2018-07-11. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.65
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-08-05",
+   "end": "2018-08-09",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 18,867,522 BRL against an expected 260,168 BRL (7152% above) on 2018-08-05 to 2018-08-11. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 104.88; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-03-12",
+   "end": "2018-03-16",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "category=watches_gifts down 28%",
+   "effect_on_total": -0.0171,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [
+    {
+     "state": "SC"
+    },
+    {
+     "state": "PR"
+    },
+    {
+     "state": "RS"
+    }
+   ],
+   "explanation": "Orders was 227 against an expected 263 (14% below) on 2018-03-16. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SC, which explains 19% of the gap (3.00 against 10.00 expected). Next step: check what changed for state = SC around 2018-03-16.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.82
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-26",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -11% from 2018-06-26",
+   "effect_on_total": -0.1083,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PE"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "DF"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.86 % share against an expected 10.27 % share (45% above) on 2018-06-26. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (41.00 against 28.40 expected). Next step: check what changed for category = bed_bath_table around 2018-06-26.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.16
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-04",
+   "end": "2018-07-06",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "46% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.35
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-05-17",
+   "end": "2018-05-30",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1127,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 2,069 against an expected 2,527 (18% below) on 2018-05-23 to 2018-05-31. Data checks passed (7 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 2.01
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-03",
+   "end": "2018-05-03",
+   "segment": {},
+   "note": "last 37% of the day's rows missing",
+   "effect_on_total": -0.3691,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 188 against an expected 273 (31% below) on 2018-05-03. This looks like a data problem, not a business change: the completeness check failed (last record at 16:40; expected after 20:57). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-06-20",
+   "end": "2018-06-20",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 161,114 BRL against an expected 116,940 BRL (38% above) on 2018-06-20 to 2018-06-22. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-03-22",
+   "end": "2018-03-26",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "33% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 53.83 % share against an expected 74.16 % share (27% below) on 2018-03-22 to 2018-03-27. This looks like a data problem, not a business change: the null burst check failed (payment_type: 33.0% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-06-10",
+   "end": "2018-06-13",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 25.24 % share against an expected 74.16 % share (66% below) on 2018-06-10 to 2018-06-15. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.48
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-04-07",
+   "end": "2018-04-12",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 22,127,586 BRL against an expected 283,838 BRL (7696% above) on 2018-04-07 to 2018-04-14. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 105.15; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.57
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-07-30",
+   "end": "2018-08-04",
+   "segment": {
+    "state": "RJ"
+   },
+   "note": "state=RJ down 24%",
+   "effect_on_total": -0.0293,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "payment_type": "voucher"
+    },
+    {
+     "state": "RJ",
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "State RJ share of orders was 9.10 % share against an expected 12.81 % share (29% below) on 2018-08-01 to 2018-08-05. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (117 against 165 expected). Next step: check what changed for state = RJ around 2018-08-01.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 0.96
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-21",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -9% from 2018-07-21",
+   "effect_on_total": -0.0999,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "watches_gifts"
+    },
+    {
+     "state": "RJ",
+     "category": "auto"
+    }
+   ],
+   "explanation": "State RJ share of orders was 11.05 % share against an expected 12.90 % share (14% below) on 2018-07-25 to 2018-07-26. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (52.00 against 60.50 expected). Next step: check what changed for state = RJ around 2018-07-25.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.3
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-14",
+   "end": "2018-07-16",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "39% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.34
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-12",
+   "end": "2018-03-25",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1122,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "MA"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "PE"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 79.60 % share against an expected 74.15 % share (7% above) on 2018-03-19. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (199 against 185 expected). Next step: check what changed for payment_type = credit_card around 2018-03-19.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.56
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-25",
+   "end": "2018-06-25",
+   "segment": {},
+   "note": "last 32% of the day's rows missing",
+   "effect_on_total": -0.3197,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 752 against an expected 900 (16% below) on 2018-06-25 to 2018-06-27. This looks like a data problem, not a business change: the completeness check failed (last record at 16:50; expected after 20:49). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-03-09",
+   "end": "2018-03-09",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 142,343 BRL against an expected 95,729 BRL (49% above) on 2018-03-09 to 2018-03-11. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-05-15",
+   "end": "2018-05-18",
+   "segment": {
+    "category": null
+   },
+   "note": "26% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan"
+   ],
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.39
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-05-05",
+   "end": "2018-05-10",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 18.20 % share against an expected 74.14 % share (75% below) on 2018-05-05 to 2018-05-12. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.66
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-06-19",
+   "end": "2018-06-21",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 12,656,827 BRL against an expected 190,961 BRL (6528% above) on 2018-06-19 to 2018-06-23. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 103.26; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-04-28",
+   "end": "2018-05-04",
+   "segment": {
+    "state": "SP"
+   },
+   "note": "state=SP down 25%",
+   "effect_on_total": -0.1079,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "housewares"
+    },
+    {
+     "state": "SP",
+     "category": "furniture_decor"
+    }
+   ],
+   "explanation": "State SP share of orders was 35.67 % share against an expected 41.79 % share (15% below) on 2018-05-01 to 2018-05-04. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (385 against 451 expected). Next step: check what changed for state = SP around 2018-05-01.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 1.13
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-06-09",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +14% from 2018-06-09",
+   "effect_on_total": 0.1491,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=boleto",
+   "causes": [
+    {
+     "payment_type": "boleto"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "GO"
+    },
+    {
+     "payment_type": "boleto",
+     "state": "SC"
+    }
+   ],
+   "explanation": "Payment type boleto share of orders was 25.09 % share against an expected 18.97 % share (32% above) on 2018-06-24. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = boleto, which explains 100% of the gap (73.00 against 55.20 expected). Next step: check what changed for payment_type = boleto around 2018-06-24.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.52
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-08-01",
+   "end": "2018-08-06",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "36% of watches_gifts orders became electronics",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.55
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-29",
+   "end": "2018-04-11",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1147,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "payment_type": "debit_card"
+    },
+    {
+     "state": "SP",
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "State SP share of orders was 50.41 % share against an expected 41.74 % share (21% above) on 2018-04-04. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (124 against 103 expected). Next step: check what changed for state = SP around 2018-04-04.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.34
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-07-28",
+   "end": "2018-07-28",
+   "segment": {},
+   "note": "last 30% of the day's rows missing",
+   "effect_on_total": -0.3042,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=MG",
+   "causes": [
+    {
+     "state": "MG"
+    },
+    {
+     "state": "MG",
+     "category": "sports_leisure"
+    },
+    {
+     "state": "MG",
+     "category": "toys"
+    }
+   ],
+   "explanation": "State MG share of orders was 8.63 % share against an expected 12.26 % share (30% below) on 2018-07-29. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = MG, which explains 100% of the gap (22.00 against 31.30 expected). Next step: check what changed for state = MG around 2018-07-29.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.47
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-30",
+   "end": "2018-04-30",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 157,891 BRL against an expected 116,371 BRL (36% above) on 2018-04-30 to 2018-05-02. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-04-21",
+   "end": "2018-04-24",
+   "segment": {
+    "category": null
+   },
+   "note": "22% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan"
+   ],
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.39
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-06-19",
+   "end": "2018-06-21",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 3.18 % share against an expected 10.26 % share (69% below) on 2018-06-19 to 2018-06-22. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.47
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-06-26",
+   "end": "2018-07-02",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 26,428,063 BRL against an expected 351,073 BRL (7428% above) on 2018-06-26 to 2018-07-04. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 99.32; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.78
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-08-04",
+   "end": "2018-08-10",
+   "segment": {
+    "payment_type": "voucher"
+   },
+   "note": "payment_type=voucher down 23%",
+   "effect_on_total": -0.0121,
+   "detected": false,
+   "by": [],
+   "seconds": 0.95
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-05-04",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -11% from 2018-05-04",
+   "effect_on_total": -0.1173,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PR"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "RJ"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 15.05 % share against an expected 10.26 % share (47% above) on 2018-05-06. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (31.00 against 21.10 expected). Next step: check what changed for category = bed_bath_table around 2018-05-06.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.36
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-26",
+   "end": "2018-07-31",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "59% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.52
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-07-10",
+   "end": "2018-07-23",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1109,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "computers_accessories"
+    },
+    {
+     "state": "SP",
+     "category": "garden_tools"
+    }
+   ],
+   "explanation": "State SP share of orders was 45.31 % share against an expected 41.85 % share (8% above) on 2018-07-15. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (111 against 102 expected). Next step: check what changed for state = SP around 2018-07-15.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.56
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-11",
+   "end": "2018-06-11",
+   "segment": {},
+   "note": "last 37% of the day's rows missing",
+   "effect_on_total": -0.3737,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "CE"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "PA"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 69.59 % share against an expected 74.16 % share (6% below) on 2018-06-13. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (206 against 220 expected). Next step: check what changed for payment_type = credit_card around 2018-06-13.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.56
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-18",
+   "end": "2018-04-18",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 138,968 BRL against an expected 114,244 BRL (22% above) on 2018-04-18 to 2018-04-20. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.38
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-07-13",
+   "end": "2018-07-15",
+   "segment": {
+    "category": null
+   },
+   "note": "31% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 8.31 % share against an expected 10.28 % share (19% below) on 2018-07-14 to 2018-07-16. This looks like a data problem, not a business change: the null burst check failed (category: 35.6% null; expected rise of 5 points max (was 1.1%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-03-14",
+   "end": "2018-03-18",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 12.27 % share against an expected 41.71 % share (71% below) on 2018-03-14 to 2018-03-20. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.55
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-04-22",
+   "end": "2018-04-28",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 17,433,423 BRL against an expected 252,342 BRL (6809% above) on 2018-04-24 to 2018-04-30. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 99.80; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.78
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-08-06",
+   "end": "2018-08-09",
+   "segment": {
+    "payment_type": "voucher"
+   },
+   "note": "payment_type=voucher down 49%",
+   "effect_on_total": -0.0251,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "AL"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "CE"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 79.01 % share against an expected 74.13 % share (7% above) on 2018-08-08. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (207 against 194 expected). Next step: check what changed for payment_type = credit_card around 2018-08-08.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.82
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-03-03",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +14% from 2018-03-03",
+   "effect_on_total": 0.1373,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "MS"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "RJ"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 80.00 % share against an expected 74.11 % share (8% above) on 2018-03-14. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (224 against 208 expected). Next step: check what changed for payment_type = credit_card around 2018-03-14.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.39
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-03-12",
+   "end": "2018-03-17",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "53% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.54
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-04-09",
+   "end": "2018-04-22",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1107,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 6.28 % share against an expected 10.26 % share (39% below) on 2018-04-18. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (14.00 against 22.90 expected). Next step: check what changed for category = bed_bath_table around 2018-04-18.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.35
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-13",
+   "end": "2018-05-13",
+   "segment": {},
+   "note": "last 33% of the day's rows missing",
+   "effect_on_total": -0.3318,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 723 against an expected 868 (17% below) on 2018-05-13 to 2018-05-15. This looks like a data problem, not a business change: the completeness check failed (last record at 17:22; expected after 20:53). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-20",
+   "end": "2018-04-20",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 66,880 BRL against an expected 37,403 BRL (79% above) on 2018-04-20. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-08-05",
+   "end": "2018-08-07",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "37% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 58.70 % share against an expected 74.13 % share (21% below) on 2018-08-05 to 2018-08-09. This looks like a data problem, not a business change: the null burst check failed (payment_type: 34.2% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-03-14",
+   "end": "2018-03-17",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 2.89 % share against an expected 10.26 % share (72% below) on 2018-03-14 to 2018-03-19. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.55
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-04-15",
+   "end": "2018-04-19",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 17,854,655 BRL against an expected 225,886 BRL (7804% above) on 2018-04-15 to 2018-04-20. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 103.44; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-03-16",
+   "end": "2018-03-20",
+   "segment": {
+    "payment_type": "voucher"
+   },
+   "note": "payment_type=voucher down 32%",
+   "effect_on_total": -0.0161,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "AL"
+    },
+    {
+     "payment_type": "credit_card",
+     "state": "DF"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 79.93 % share against an expected 74.15 % share (8% above) on 2018-03-19. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (223 against 207 expected). Next step: check what changed for payment_type = credit_card around 2018-03-19.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.73
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-20",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -11% from 2018-07-20",
+   "effect_on_total": -0.11,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "SC"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "MT"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.66 % share against an expected 10.29 % share (42% above) on 2018-07-22. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (28.00 against 19.70 expected). Next step: check what changed for category = bed_bath_table around 2018-07-22.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.15
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-05-05",
+   "end": "2018-05-10",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "58% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "aov",
+   "causes": [
+    {
+     "category": "watches_gifts"
+    },
+    {
+     "state": "PB"
+    },
+    {
+     "state": "RJ"
+    }
+   ],
+   "explanation": "Aov was 131 BRL against an expected 137 BRL (4% below) on 2018-05-07 to 2018-05-09. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = watches_gifts, which explains 158% of the gap (5,304 against 11,860 expected). Next step: check what changed for category = watches_gifts around 2018-05-07.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 0.96
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-15",
+   "end": "2018-03-28",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1134,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "voucher"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 4.94 % share against an expected 10.27 % share (52% below) on 2018-03-26. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (13.00 against 27.00 expected). Next step: check what changed for category = bed_bath_table around 2018-03-26.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.3
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-13",
+   "end": "2018-06-13",
+   "segment": {},
+   "note": "last 50% of the day's rows missing",
+   "effect_on_total": -0.5068,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "DF"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PB"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 12.04 % share against an expected 10.27 % share (17% above) on 2018-06-14. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (36.00 against 30.70 expected). Next step: check what changed for category = bed_bath_table around 2018-06-14.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.53
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-03",
+   "end": "2018-07-03",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 152,933 BRL against an expected 120,357 BRL (27% above) on 2018-07-03 to 2018-07-05. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-03-14",
+   "end": "2018-03-20",
+   "segment": {
+    "category": null
+   },
+   "note": "23% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 7.00 % share against an expected 10.26 % share (32% below) on 2018-03-15 to 2018-03-19. This looks like a data problem, not a business change: the null burst check failed (category: 21.2% null; expected rise of 5 points max (was 0.9%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.73
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-06-23",
+   "end": "2018-06-28",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 10.67 % share against an expected 41.83 % share (74% below) on 2018-06-23 to 2018-06-30. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.59
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-03-09",
+   "end": "2018-03-13",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 17,256,431 BRL against an expected 245,306 BRL (6935% above) on 2018-03-09 to 2018-03-15. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 96.02; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-06-30",
+   "end": "2018-07-03",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "category=watches_gifts down 49%",
+   "effect_on_total": -0.0324,
+   "detected": false,
+   "by": [],
+   "seconds": 0.5
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-03-17",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +9% from 2018-03-17",
+   "effect_on_total": 0.0895,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 2,065 against an expected 1,829 (13% above) on 2018-03-21 to 2018-03-27. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.76
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-04-19",
+   "end": "2018-04-21",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "48% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [
+    {
+     "category": "baby"
+    },
+    {
+     "category": "watches_gifts"
+    },
+    {
+     "category": "toys"
+    }
+   ],
+   "explanation": "Revenue was 32,883 BRL against an expected 38,241 BRL (14% below) on 2018-04-19. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = baby, which explains 20% of the gap (242 against 1,304 expected). Next step: check what changed for category = baby around 2018-04-19.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": true,
+   "seconds": 0.78
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-06-17",
+   "end": "2018-06-30",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1116,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PE"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "DF"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.94 % share against an expected 10.27 % share (45% above) on 2018-06-26. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (39.00 against 26.80 expected). Next step: check what changed for category = bed_bath_table around 2018-06-26.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 2.24
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-03-31",
+   "end": "2018-03-31",
+   "segment": {},
+   "note": "last 54% of the day's rows missing",
+   "effect_on_total": -0.5462,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 614 against an expected 736 (17% below) on 2018-03-31 to 2018-04-02. This looks like a data problem, not a business change: the completeness check failed (last record at 14:50; expected after 20:46). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.51
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-03-08",
+   "end": "2018-03-08",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 145,960 BRL against an expected 99,374 BRL (47% above) on 2018-03-08 to 2018-03-10. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.43
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-03-14",
+   "end": "2018-03-20",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "25% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 59.75 % share against an expected 74.13 % share (19% below) on 2018-03-14 to 2018-03-21. This looks like a data problem, not a business change: the null burst check failed (payment_type: 25.3% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 1.02
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-05-07",
+   "end": "2018-05-10",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "payment_type renamed to payment_type_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 24.27 % share against an expected 74.14 % share (67% below) on 2018-05-07 to 2018-05-12. This looks like a data problem, not a business change: the schema drift check failed (new: payment_type_v2; emptied: payment_type; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.71
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-06-24",
+   "end": "2018-06-28",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 19,123,626 BRL against an expected 272,460 BRL (6919% above) on 2018-06-24 to 2018-06-30. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 100.50; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.66
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-04-03",
+   "end": "2018-04-06",
+   "segment": {
+    "category": "other"
+   },
+   "note": "category=other down 22%",
+   "effect_on_total": -0.0089,
+   "detected": false,
+   "by": [],
+   "seconds": 0.64
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-04-04",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +10% from 2018-04-04",
+   "effect_on_total": 0.1006,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "auto"
+    },
+    {
+     "state": "SP",
+     "category": "health_beauty"
+    }
+   ],
+   "explanation": "State SP share of orders was 33.22 % share against an expected 41.80 % share (21% below) on 2018-04-08. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (96.00 against 121 expected). Next step: check what changed for state = SP around 2018-04-08.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.91
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-07",
+   "end": "2018-07-11",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "37% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.58
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-03-15",
+   "end": "2018-03-28",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1134,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 1,562 against an expected 1,853 (16% below) on 2018-03-24 to 2018-03-30. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.88
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-20",
+   "end": "2018-06-20",
+   "segment": {},
+   "note": "last 35% of the day's rows missing",
+   "effect_on_total": -0.3494,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 175 against an expected 288 (39% below) on 2018-06-20. This looks like a data problem, not a business change: the completeness check failed (last record at 16:57; expected after 20:46). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-07-04",
+   "end": "2018-07-04",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 165,708 BRL against an expected 117,554 BRL (41% above) on 2018-07-04 to 2018-07-06. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.36
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-07-24",
+   "end": "2018-07-28",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "23% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 62.38 % share against an expected 74.12 % share (16% below) on 2018-07-24 to 2018-07-30. This looks like a data problem, not a business change: the null burst check failed (payment_type: 25.9% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.69
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-04-19",
+   "end": "2018-04-22",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 2.38 % share against an expected 10.25 % share (77% below) on 2018-04-19 to 2018-04-23. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.85
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-03-12",
+   "end": "2018-03-16",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 17,543,148 BRL against an expected 246,295 BRL (7023% above) on 2018-03-12 to 2018-03-18. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 100.36; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.74
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-06-03",
+   "end": "2018-06-06",
+   "segment": {
+    "state": "RJ"
+   },
+   "note": "state=RJ down 36%",
+   "effect_on_total": -0.0487,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "computers_accessories"
+    },
+    {
+     "state": "RJ",
+     "category": "watches_gifts"
+    }
+   ],
+   "explanation": "State RJ share of orders was 8.17 % share against an expected 12.78 % share (36% below) on 2018-06-03. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (17.00 against 26.60 expected). Next step: check what changed for state = RJ around 2018-06-03.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 0.73
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-12",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything +14% from 2018-07-12",
+   "effect_on_total": 0.1373,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [
+    {
+     "state": "SP"
+    },
+    {
+     "state": "SP",
+     "category": "baby"
+    },
+    {
+     "state": "SP",
+     "category": "computers_accessories"
+    }
+   ],
+   "explanation": "State SP share of orders was 46.10 % share against an expected 41.85 % share (10% above) on 2018-07-15. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is state = SP, which explains 100% of the gap (142 against 129 expected). Next step: check what changed for state = SP around 2018-07-15.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.64
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-06-13",
+   "end": "2018-06-15",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "33% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.46
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-04-22",
+   "end": "2018-05-05",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1135,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "boleto"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.02 % share against an expected 10.24 % share (37% above) on 2018-05-01. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (37.00 against 27.00 expected). Next step: check what changed for category = bed_bath_table around 2018-05-01.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.61
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-08-03",
+   "end": "2018-08-03",
+   "segment": {},
+   "note": "last 32% of the day's rows missing",
+   "effect_on_total": -0.3259,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 645 against an expected 755 (15% below) on 2018-08-03 to 2018-08-05. This looks like a data problem, not a business change: the completeness check failed (last record at 17:02; expected after 20:58). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-05-23",
+   "end": "2018-05-23",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 149,886 BRL against an expected 117,432 BRL (28% above) on 2018-05-23 to 2018-05-25. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.35
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-08-03",
+   "end": "2018-08-09",
+   "segment": {
+    "category": null
+   },
+   "note": "20% of category blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan"
+   ],
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-04-10",
+   "end": "2018-04-13",
+   "segment": {
+    "category": null
+   },
+   "note": "category renamed to category_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [],
+   "explanation": "Category bed bath table share of orders was 2.78 % share against an expected 10.27 % share (73% below) on 2018-04-10 to 2018-04-14. This looks like a data problem, not a business change: the schema drift check failed (new: category_v2; emptied: category; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.51
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-07-09",
+   "end": "2018-07-13",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 19,067,946 BRL against an expected 268,451 BRL (7003% above) on 2018-07-09 to 2018-07-15. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 94.94; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-07-03",
+   "end": "2018-07-09",
+   "segment": {
+    "payment_type": "boleto"
+   },
+   "note": "payment_type=boleto down 22%",
+   "effect_on_total": -0.0447,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "furniture_decor"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "office_furniture"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 80.24 % share against an expected 74.12 % share (8% above) on 2018-07-08. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (199 against 184 expected). Next step: check what changed for payment_type = credit_card around 2018-07-08.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": false,
+   "rca_top3": false,
+   "seconds": 0.85
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-08",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -15% from 2018-07-08",
+   "effect_on_total": -0.1522,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 3,453 against an expected 4,208 (18% below) on 2018-07-09 to 2018-07-23. Data checks passed (7 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.9
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-07-25",
+   "end": "2018-07-31",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "33% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.56
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-07-24",
+   "end": "2018-08-06",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1128,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "boleto"
+    },
+    {
+     "category": "bed_bath_table",
+     "payment_type": "credit_card"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 15.88 % share against an expected 10.28 % share (54% above) on 2018-07-30. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (37.00 against 24.00 expected). Next step: check what changed for category = bed_bath_table around 2018-07-30.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.31
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-06-17",
+   "end": "2018-06-17",
+   "segment": {},
+   "note": "last 36% of the day's rows missing",
+   "effect_on_total": -0.364,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 67.30 % share against an expected 74.15 % share (9% below) on 2018-06-17. This looks like a data problem, not a business change: the completeness check failed (last record at 16:46; expected after 20:46). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-04-19",
+   "end": "2018-04-19",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 101,000 BRL against an expected 75,644 BRL (34% above) on 2018-04-19 to 2018-04-20. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-04-22",
+   "end": "2018-04-28",
+   "segment": {
+    "payment_type": null
+   },
+   "note": "38% of payment_type blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 51.98 % share against an expected 74.14 % share (30% below) on 2018-04-22 to 2018-04-30. This looks like a data problem, not a business change: the null burst check failed (payment_type: 33.5% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.62
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-07-13",
+   "end": "2018-07-18",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 10.19 % share against an expected 41.85 % share (76% below) on 2018-07-13 to 2018-07-20. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.59
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-08-09",
+   "end": "2018-08-14",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 20,828,413 BRL against an expected 296,384 BRL (6928% above) on 2018-08-09 to 2018-08-16. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 96.94; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-08-14",
+   "end": "2018-08-16",
+   "segment": {
+    "category": "telephony"
+   },
+   "note": "category=telephony down 30%",
+   "effect_on_total": -0.0152,
+   "detected": false,
+   "by": [],
+   "seconds": 0.31
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-03-28",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -8% from 2018-03-28",
+   "effect_on_total": -0.0808,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [
+    {
+     "payment_type": "credit_card"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "perfumery"
+    },
+    {
+     "payment_type": "credit_card",
+     "category": "electronics"
+    }
+   ],
+   "explanation": "Payment type credit card share of orders was 80.28 % share against an expected 74.17 % share (8% above) on 2018-03-30. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is payment_type = credit_card, which explains 100% of the gap (171 against 158 expected). Next step: check what changed for payment_type = credit_card around 2018-03-30.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.17
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-08-07",
+   "end": "2018-08-09",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "33% of watches_gifts orders became electronics",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.34
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-05-23",
+   "end": "2018-06-05",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1136,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "MG"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "PR"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.29 % share against an expected 10.28 % share (39% above) on 2018-06-03. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (26.00 against 18.70 expected). Next step: check what changed for category = bed_bath_table around 2018-06-03.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.3
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-07-01",
+   "end": "2018-07-01",
+   "segment": {},
+   "note": "last 39% of the day's rows missing",
+   "effect_on_total": -0.3951,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 719 against an expected 842 (15% below) on 2018-07-01 to 2018-07-03. This looks like a data problem, not a business change: the completeness check failed (last record at 16:21; expected after 20:46). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-06-20",
+   "end": "2018-06-20",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 161,114 BRL against an expected 116,940 BRL (38% above) on 2018-06-20 to 2018-06-22. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "type": "null_burst",
+   "kind": "data",
+   "start": "2018-03-12",
+   "end": "2018-03-16",
+   "segment": {
+    "state": null
+   },
+   "note": "33% of customer_state blanked",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 31.21 % share against an expected 41.70 % share (25% below) on 2018-03-12 to 2018-03-18. This looks like a data problem, not a business change: the null burst check failed (customer_state: 31.4% null; expected rise of 5 points max (was 0.0%)). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst"
+   ],
+   "seconds": 0.48
+  },
+  {
+   "type": "schema_change",
+   "kind": "data",
+   "start": "2018-06-02",
+   "end": "2018-06-06",
+   "segment": {
+    "state": null
+   },
+   "note": "customer_state renamed to customer_state_v2",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|state=SP",
+   "causes": [],
+   "explanation": "State SP share of orders was 11.32 % share against an expected 41.86 % share (73% below) on 2018-06-02 to 2018-06-08. This looks like a data problem, not a business change: the schema drift check failed (new: customer_state_v2; emptied: customer_state; expected same columns as baseline). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "new_value",
+    "null_burst",
+    "schema_drift"
+   ],
+   "seconds": 0.49
+  },
+  {
+   "type": "unit_change",
+   "kind": "data",
+   "start": "2018-06-12",
+   "end": "2018-06-14",
+   "segment": {},
+   "note": "values multiplied by 100",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 12,501,626 BRL against an expected 188,684 BRL (6526% above) on 2018-06-12 to 2018-06-16. This looks like a data problem, not a business change: the unit change check failed (median payment_value \u00d7 95.78; expected no jump by ~10, 100 or 1,000). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "unit_change"
+   ],
+   "seconds": 0.36
+  },
+  {
+   "type": "segment_drop",
+   "kind": "real",
+   "start": "2018-06-25",
+   "end": "2018-06-28",
+   "segment": {
+    "state": "RJ"
+   },
+   "note": "state=RJ down 34%",
+   "effect_on_total": -0.0444,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|state=RJ",
+   "causes": [
+    {
+     "state": "RJ"
+    },
+    {
+     "state": "RJ",
+     "category": "health_beauty"
+    },
+    {
+     "state": "RJ",
+     "category": "computers_accessories"
+    }
+   ],
+   "explanation": "State RJ share of orders was 6.34 % share against an expected 12.90 % share (51% below) on 2018-06-28. Data checks passed (8 of 8), so this looks like a real change. The biggest driver is state = RJ, which explains 100% of the gap (18.00 against 36.60 expected). Next step: check what changed for state = RJ around 2018-06-28.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "rca_top1": true,
+   "rca_top3": true,
+   "seconds": 0.6
+  },
+  {
+   "type": "level_shift",
+   "kind": "real",
+   "start": "2018-07-29",
+   "end": "2018-08-31",
+   "segment": {},
+   "note": "everything -11% from 2018-07-29",
+   "effect_on_total": -0.1117,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders_share|category=bed_bath_table",
+   "causes": [
+    {
+     "category": "bed_bath_table"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "DF"
+    },
+    {
+     "category": "bed_bath_table",
+     "state": "MG"
+    }
+   ],
+   "explanation": "Category bed bath table share of orders was 14.71 % share against an expected 10.28 % share (43% above) on 2018-07-30. Data checks passed (7 of 8), so this looks like a real change. The biggest driver is category = bed_bath_table, which explains 100% of the gap (35.00 against 24.50 expected). Next step: check what changed for category = bed_bath_table around 2018-07-30.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.16
+  },
+  {
+   "type": "mix_shift",
+   "kind": "real",
+   "start": "2018-03-06",
+   "end": "2018-03-08",
+   "segment": {
+    "category": "watches_gifts"
+   },
+   "note": "51% of watches_gifts orders became telephony",
+   "effect_on_total": 0.0,
+   "detected": false,
+   "by": [],
+   "seconds": 0.29
+  },
+  {
+   "type": "slow_drift",
+   "kind": "real",
+   "start": "2018-06-13",
+   "end": "2018-06-26",
+   "segment": {},
+   "note": "down 1.5% more each day for 14 days",
+   "effect_on_total": -0.1115,
+   "detected": true,
+   "by": [
+    "metric band"
+   ],
+   "metric": "orders",
+   "causes": [],
+   "explanation": "Orders was 1,586 against an expected 1,950 (19% below) on 2018-06-21 to 2018-06-27. Data checks passed (8 of 8), so this looks like a real change. No single segment explains it: the change is spread across the business.",
+   "faithful": true,
+   "verdict": "real",
+   "triage_ok": true,
+   "failed_checks": [],
+   "seconds": 1.42
+  },
+  {
+   "type": "late_data",
+   "kind": "data",
+   "start": "2018-05-29",
+   "end": "2018-05-29",
+   "segment": {},
+   "note": "last 59% of the day's rows missing",
+   "effect_on_total": -0.5906,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "orders_share|payment_type=credit_card",
+   "causes": [],
+   "explanation": "Payment type credit card share of orders was 70.49 % share against an expected 74.14 % share (5% below) on 2018-05-29. This looks like a data problem, not a business change: the completeness check failed (last record at 13:46; expected after 20:55). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "completeness"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "type": "duplicate_load",
+   "kind": "data",
+   "start": "2018-05-24",
+   "end": "2018-05-24",
+   "segment": {},
+   "note": "the day's rows loaded twice",
+   "effect_on_total": 0.0,
+   "detected": true,
+   "by": [
+    "data scan",
+    "metric band"
+   ],
+   "metric": "revenue",
+   "causes": [],
+   "explanation": "Revenue was 137,952 BRL against an expected 110,132 BRL (25% above) on 2018-05-24 to 2018-05-26. This looks like a data problem, not a business change: the duplicates check failed (50.0% duplicate order_id; expected 0.5% max). Fix or reload the data before anyone acts on this number.",
+   "faithful": true,
+   "verdict": "data",
+   "triage_ok": true,
+   "failed_checks": [
+    "duplicates"
+   ],
+   "seconds": 0.27
+  }
+ ],
+ "summary": {
+  "n": 200,
+  "detection_recall": 0.885,
+  "recall_big_or_data": 1.0,
+  "triage_accuracy": 1.0,
+  "rca_top1": 0.286,
+  "rca_top3": 0.333,
+  "faithfulness": 1.0,
+  "median_seconds": 0.56,
+  "errors": 0,
+  "by_type": {
+   "late_data": {
+    "label": "Late or partial data",
+    "n": 23,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "duplicate_load": {
+    "label": "Duplicate load",
+    "n": 23,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "null_burst": {
+    "label": "Null burst",
+    "n": 22,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "schema_change": {
+    "label": "Schema change (column renamed)",
+    "n": 22,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "unit_change": {
+    "label": "Unit change (\u00d7100)",
+    "n": 22,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "segment_drop": {
+    "label": "Segment drop",
+    "n": 22,
+    "detected": 0.682,
+    "triage": 1.0,
+    "rca_top3": 0.333
+   },
+   "level_shift": {
+    "label": "Level shift",
+    "n": 22,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   },
+   "mix_shift": {
+    "label": "Mix shift",
+    "n": 22,
+    "detected": 0.273,
+    "triage": 1.0,
+    "rca_top3": 0.333
+   },
+   "slow_drift": {
+    "label": "Slow drift",
+    "n": 22,
+    "detected": 1.0,
+    "triage": 1.0,
+    "rca_top3": null
+   }
+  }
+ },
+ "false_alarms": {
+  "per_metric_per_month": {
+   "aov": 0.5,
+   "orders": 0.34,
+   "orders_share|category=bed_bath_table": 0.17,
+   "orders_share|payment_type=boleto": 0.5,
+   "orders_share|payment_type=credit_card": 0.67,
+   "orders_share|state=MG": 1.01,
+   "orders_share|state=RJ": 1.01,
+   "orders_share|state=SP": 0.84,
+   "revenue": 0.34
+  },
+  "months": 6.0,
+  "data_check_fail_days": 0
+ }
+}
